@@ -96,6 +96,15 @@ class GumballMachineTest {
     }
 
     @Test
+    void soldOutAfterLastCrankClearsInsertedCoin() {
+        GumballMachine machine = new GumballMachine(1);
+        machine.insertCoin();
+        machine.turnCrank();
+        assertEquals(GumballMachine.State.SOLD_OUT, machine.getState());
+        assertFalse(machine.hasCoin());
+    }
+
+    @Test
     void readyRefillPositiveAddsGumballsAndStaysReady() {
         GumballMachine machine = new GumballMachine(1);
         machine.insertCoin();
